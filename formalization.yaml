@@ -14,8 +14,11 @@ project:
     Lean kernel shows. A valuation in dimension d + 1 restricts to the orthogonal complement of a
     unit vector on which it is false, so the theorem passes to every larger dimension, in any
     inner product space. The case d at least 4 is also proved without computer search, from
-    Cabello, Estebaranz and Garcia-Alcaine's 18 vectors by their parity count. In dimension two
-    such a map exists, and this is proved too.
+    Cabello, Estebaranz and Garcia-Alcaine's 18 vectors by their parity count. A valuation on
+    R^2 is also constructed, so the hypothesis d at least 3 is needed. Earlier formal proofs
+    cover R^3 (Lean, HOL Light) and C^4 (Lean); this entry gives the statement for every
+    dimension at least 3, over R and C at once. The theorem is on Mathlib's list of 1000+
+    theorems (docs/1000.yaml, Wikidata Q528955), with no formalization recorded there.
   authors:
     - "Zayn Blore"
   license: "Apache-2.0"
@@ -39,10 +42,12 @@ sources:
     location: "J. Math. Mech. (Indiana Univ. Math. J.) 17 (1967), 59-87."
     relationship: "formalizes"
     note: >-
-      The theorem formalised here. The proof does not follow Kochen and Specker's own
-      configuration of vectors: it uses Peres's 33 rays, and Cabello's 18 vectors for a second
-      proof of the case d at least 4. I have read only the bibliographic records of the three papers
-      listed, not the papers.
+      The theorem formalised here, in its standard form for rank-one projections: 1-0 valuations
+      with exactly one 1 on each orthonormal basis. Kochen and Specker state it for quantum
+      observables and their functional relations. The proof does not follow their configuration
+      of vectors: it uses Peres's 33 rays, and Cabello's 18 vectors for a second proof of the
+      case d at least 4. I have read only the bibliographic records of the three papers listed,
+      not the papers.
     author_endorsement: "n/a"
   - title: "Two simple proofs of the Kochen-Specker theorem"
     authors:
@@ -78,14 +83,43 @@ related_formalizations:
       of the orthogonality of the 18 vectors in R^4, inside a larger project. It does not state
       the theorem over all vectors, other dimensions, or complex scalars. The parity argument
       here is a standalone rewrite.
-  - id: "https://github.com/michaelkernaghan/contextuality/tree/ea5d9972a2e29b23cedfb4bd31446ad761aedd52"
+  - id: "https://github.com/guptbot/free_will_lean/blob/643be996b47d7ecae68e39627f24090adea36efa/FreeWillLean/KochenSpecker.lean"
     relationship: "independent"
     note: >-
-      Lean proofs, for the paper arXiv:2603.16988 on Kochen-Specker sets in dimension three, that
-      named sets of rays in C^3 admit no Kochen-Specker colouring (among them Peres's 33 and
-      Conway and Kochen's 31, in lean-ks/), and minimum sizes of such sets within coordinate
-      pools, with case-split certificates checked by decide. Read, not compiled; no code is
-      taken from it.
+      Lean 4 and Mathlib (December 2024): FreeWillLean.kochen_specker, the theorem for all unit
+      vectors of R^3 (no assignment with values 1, 0, 1 on every orthogonal triple, the
+      complement of the colouring form), by a hand-written sequence of assignments, as
+      groundwork for the Free Will Theorem. Read, not compiled. This entry is not the first
+      formal proof in R^3.
+  - id: "https://github.com/spitters/catcrypt-compiler/blob/56d69d0d4add3d289d755dec1861a3b98f56debf/CatCrypt/Quantum/KochenSpecker.lean"
+    relationship: "independent"
+    note: >-
+      Lean 4 and Mathlib (MIT licence, November 2026): kochenSpecker_complex, the theorem in C^4
+      from Cabello's 18 vectors, for functions on vectors and families of four pairwise
+      orthogonal nonzero vectors. Read, not compiled.
+  - id: "https://github.com/jrh13/hol-light/blob/1a0c0e6b182cd9e271946ba8d78f7942619f4acb/Tutorial/Custom_tactics.ml"
+    relationship: "independent"
+    note: >-
+      HOL Light (John Harrison): KOCHEN_SPECKER_LEMMA, the theorem in R^3 from Peres's
+      configuration with exact coordinates, closed by an automated case analysis
+      (KOCHEN_SPECKER_TAC), the same architecture as dimension three here. Read, not run.
+  - id: "https://github.com/michaelkernaghan/contextuality/tree/ea5d9972a2e29b23cedfb4bd31446ad761aedd52"
+    relationship: "other"
+    note: >-
+      Lean code for the paper "The Algebraic Landscape of Kochen-Specker Sets in Dimension Three"
+      (arXiv:2603.16988; the repository's current version is 11, and versions 1-9 are
+      withdrawn). Its lean/ project (Mathlib) proves that named ray sets in C^3 admit no
+      Kochen-Specker colouring (KSNamed, KSCyclotomic.cabello_S6_uncolorable), minimum sizes of
+      such sets in coordinate pools (KSMin.PeresPool.minimum_33, KSMin.IntPool.minimum_31), and
+      KSCyclotomic.six_divides_iff_ks_uncolorable: the pool of 0 and the n-th roots of unity is
+      uncolourable exactly when 6 divides n. With its monotonicity lemma these give the
+      colouring form in C^3 for those sets. Its lean-ks/ project (core Lean) checks
+      uncolourability certificates for Peres's 33 and Conway and Kochen's 31 at the level of
+      labels. The checker here (KochenSpecker/Checker.lean) uses the same method, a case-split
+      tree over a list-based partial assignment checked with decide, which the author read in
+      lean-ks/ before writing it; it was written separately (explicit pair and triad lists, a
+      single conflict-detecting leaf, exactly-one triads) and no file was copied. The repository
+      states no open-source licence.
   - id: "https://github.com/Qulinecier/KS_SAT/tree/144b039274c47babb2a6012039bf4d27048ae507"
     relationship: "independent"
     note: >-
@@ -96,8 +130,10 @@ status:
   scope: >-
     The Kochen-Specker theorem for every finite dimension d at least 3, over every RCLike field
     (so R and C), for valuations on all vectors of EuclideanSpace 𝕜 (Fin d); in the library
-    also for every inner product space of dimension d (KochenSpecker.not_isValuation). Not
-    covered: infinite-dimensional spaces, state-dependent or statistical forms of
+    also for every inner product space of dimension d (KochenSpecker.not_isValuation). New
+    relative to the earlier formal proofs listed: the statement for every d at least 3 and for R
+    and C together, the step between dimensions, and the parity route for d at least 4 in any
+    such space. Not covered: infinite-dimensional spaces, state-dependent or statistical forms of
     contextuality, and the minimal sizes of Kochen-Specker sets.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -112,8 +148,10 @@ automation:
       models: ["Claude Opus 5.5"]
       framework: "Claude Code"
   notes: >-
-    I drafted the Lean with Claude Code, on 24 November 2026, from the plan described in the
-    project description. I directed the work and checked the result. The case-split
+    I drafted the Lean with Claude Code, on 24 November 2026. I chose the statement (all
+    dimensions, RCLike scalars, valuations on all vectors), the use of Peres's rays with a
+    kernel-checked certificate for dimension three, the restriction argument between dimensions,
+    and Cabello's parity count as a second route, and I checked the result. The case-split
     certificate for dimension three is generated by scripts/peres33.py and checked by the Lean
     kernel; CI regenerates the data and fails if it differs from the committed file.
 
@@ -123,11 +161,16 @@ fidelity:
     RCLike field, the space is EuclideanSpace 𝕜 (Fin d), a valuation is any map to Bool, and
     the condition is that every OrthonormalBasis indexed by Fin d has exactly one vector mapped
     to true. Valuations on rays or projections, the usual textbook form, are a special case,
-    since a map on rays gives a map on vectors; so this form is at least as strong.
+    since a map on rays gives a map on vectors; so this form is at least as strong. Kochen and
+    Specker state the theorem for quantum observables and their functional relations; the form
+    here is the standard equivalent for rank-one projections, which is the geometric statement
+    their proof establishes in R^3.
 
 review:
-  status: "self-assessed"
-  reviewers: []
+  status: "agent-reviewed"
+  reviewers:
+    - "OpenAI gpt-6-astra (AI-model review commissioned by the author, 24 November 2026)"
+    - "Claude Opus 5.5 (AI-model review commissioned by the author, 24 November 2026)"
   notes: >-
     The proof development has no sorry, admit or native_decide; the sorry in Challenge.lean is
     Comparator's placeholder, and audit/Control.lean has one deliberate sorry, placed last, to
@@ -140,8 +183,16 @@ review:
     with no case split. Lake's comparator was run locally on Windows, unsandboxed
     (--inadvisably-no-sandbox, with explicit paths to the nanoda and con-ron binaries), on 24
     November 2026: the statements match and con-ron (27,512 declarations), nanoda and Lean's
-    kernel accept the proof. An unsandboxed run is not the trusted check; the sandboxed Linux
-    run happens in CI after a push.
+    kernel accept the proof. An unsandboxed run is not the trusted check; the sandboxed Linux run
+    happens in CI after a push. Two AI models reviewed commit 322df79 independently on 24
+    November 2026; both found the statement faithful and the proof sound, and one rebuilt it,
+    regenerated the Peres data, and confirmed that altered data fails to build. Their findings
+    were fixed afterwards: earlier formal proofs in R^3 (Lean, HOL Light) and C^4 (Lean) were
+    added to the related work; the description of Kernaghan's work was corrected and the
+    checker's debt to its method stated, with the checker's names changed to its own; the
+    relation to Kochen and Specker's own formulation was stated; the dimension-two remark was
+    limited to R^2; and the regeneration script was made to work on Windows. Those fixes were
+    not reviewed again. The reviews are not published.
 
 alignment:
   namespace: "KochenSpecker"

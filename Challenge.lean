@@ -16,7 +16,7 @@ Kochen and Specker (*The Problem of Hidden Variables in Quantum Mechanics*, J. M
 
 `𝕜` is `ℝ` or `ℂ` (any `RCLike` field) and the space is `𝕜ᵈ`, `EuclideanSpace 𝕜 (Fin d)`. The map
 `v` is defined on all vectors; nothing is assumed about its values off unit vectors or under
-phases. For `d = 2` such a map exists, so the hypothesis `3 ≤ d` is needed. The theorem ends in
+phases. In `ℝ²` such a map exists, so the hypothesis `3 ≤ d` is needed. The theorem ends in
 `sorry`.
 -/
 

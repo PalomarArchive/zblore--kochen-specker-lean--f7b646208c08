@@ -115,7 +115,7 @@ public theorem complex_three :
   kochen_specker le_rfl
 
 /-- The checker rejects an empty case split for Peres's system. -/
-public theorem leaf_rejected : check Peres.sys [] .leaf = false := by decide
+public theorem leaf_rejected : refutes Peres.sys [] .close = false := by decide
 
 /-! ### No positive control rests on `sorry` -/
 

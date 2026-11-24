@@ -59,7 +59,7 @@ theorem self_pos : ∀ n < 33, (ipZ (ray n) (ray n)).2 = 0 ∧ 0 < (ipZ (ray n) 
   decide
 
 /-- **No colouring of Peres's rays**, checked by the kernel. -/
-theorem check_ok : check sys [] cert = true := by decide
+theorem check_ok : refutes sys [] cert = true := by decide
 
 theorem pair_lt : ∀ p ∈ sys.pairs, p.1 < 33 ∧ p.2 < 33 := by decide
 
@@ -159,6 +159,6 @@ theorem colours_of_isValuation {v : EuclideanSpace 𝕜 (Fin 3) → Bool}
 
 /-- **The Kochen–Specker theorem in `𝕜³`.** -/
 theorem not_isValuation_three (v : EuclideanSpace 𝕜 (Fin 3) → Bool) : ¬ IsValuation 𝕜 3 v :=
-  fun hv => uncolourable_of_check sys cert check_ok ⟨_, colours_of_isValuation hv⟩
+  fun hv => no_colouring_of_refutes sys cert check_ok ⟨_, colours_of_isValuation hv⟩
 
 end KochenSpecker.Peres

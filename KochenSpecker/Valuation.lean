@@ -20,8 +20,8 @@ assumed about `v` off unit vectors, or about its behaviour under phases.
 * `IsValuation.map`: valuations transfer along linear isometric equivalences.
 * `IsValuation.exists_subspace`: a valuation in dimension `d + 1` (`d ≥ 1`) restricts to one on
   the orthogonal complement of a unit vector where it is `false`, a space of dimension `d`.
-* `not_isValuation_of_le`: so the absence of valuations in dimension `d` propagates to every
-  larger dimension.
+* `NoValuation.succ`, `NoValuation.of_le`: so the absence of valuations in dimension `d`
+  propagates to every larger dimension.
 -/
 
 @[expose] public section
